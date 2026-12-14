@@ -56,6 +56,10 @@ Pour un board qui couvre plusieurs projets, le guide accepte aussi la requête d
 
 Ne garder que les colonnes Clé et Résolu, puis **Exporter › Exporter Excel CSV (champs actuels)**.
 
+## Tuto vidéo
+
+Un tuto de 1 min 30 (bouton « Voir le tuto vidéo » en haut de page) montre le parcours complet : export Jira, import, réglages, les deux questions et la lecture des résultats. Fichiers : `site/video/tuto.mp4`, aperçu `.jpg`, sous-titres `.vtt` ; composant `site/js/tuto-video.js` (rien n’est chargé avant le clic).
+
 ## Méthode
 
 Pour chaque simulation, l'appli tire au hasard, semaine après semaine, un débit parmi les semaines d'historique retenues (avec remise, semaines à 0 comprises) :

@@ -1,0 +1,41 @@
+WEBVTT
+
+1
+00:00:00.500 --> 00:00:10.090
+Prévisions Monte Carlo : savoir quand un lot sera terminé, ou combien de tickets tiennent avant une date. À partir du débit réel de ton équipe, et sans aucune estimation.
+
+2
+00:00:11.290 --> 00:00:18.280
+Commence par récupérer tes tickets terminés dans Jira. En bas de page, le guide prépare la requête : saisis la clé de ton projet, puis copie la requête.
+
+3
+00:00:20.290 --> 00:00:29.270
+Dans Jira, garde seulement la clé et la date de résolution, et exporte en CSV. Pas de Jira ? Télécharge le modèle Excel ou CSV, et remplis-le.
+
+4
+00:00:30.470 --> 00:00:38.150
+Dépose ensuite ton fichier dans la zone de gauche. L'outil compte alors les tickets terminés de chaque semaine. Et rien n'est envoyé : tout reste dans ton navigateur.
+
+5
+00:00:39.970 --> 00:00:47.100
+Règle ensuite l'historique : les semaines en couleur sont celles qui nourrissent la simulation. Par défaut, ce sont les douze plus récentes.
+
+6
+00:00:48.470 --> 00:00:58.300
+Première question : quand aura-t-on fini ? Indique le nombre de tickets restants, et lance la simulation. Dix mille futurs possibles sont tirés à partir de ton débit réel.
+
+7
+00:00:59.500 --> 00:01:06.000
+Regarde maintenant les trois résultats. À cinquante pour cent, c'est une chance sur deux. À quatre-vingt-cinq pour cent, c'est le niveau conseillé pour s'engager.
+
+8
+00:01:08.500 --> 00:01:14.880
+L'histogramme montre la répartition des dates simulées, et la courbe, la probabilité d'avoir fini avant chaque date.
+
+9
+00:01:16.080 --> 00:01:22.020
+Deuxième question : combien d'ici une date ? Choisis la date cible, et relance : tu sais combien de tickets tu peux livrer.
+
+10
+00:01:23.580 --> 00:01:29.400
+Enfin, copie la phrase de synthèse, et partage-la avec tes parties prenantes. À toi de jouer !
