@@ -73,28 +73,32 @@
         <p class="hint">Les semaines en couleur sont celles utilisées pour la simulation.</p>
       </div>
 
-      <div class="fields">
-        <div class="field">
-          <label for="win">Historique utilisé</label>
-          <select id="win">
-            <option value="8">8 semaines</option>
-            <option value="12" selected>12 semaines</option>
-            <option value="16">16 semaines</option>
-            <option value="26">26 semaines</option>
-            <option value="0">Tout l'historique</option>
-          </select>
-          <span class="hint">Les plus récentes.</span>
+      <details class="settings" id="settings">
+        <summary><span>Réglages de la simulation</span> <span class="small muted" id="settings-sum"></span></summary>
+        <div class="fields">
+          <div class="field">
+            <label for="win">Historique utilisé</label>
+            <select id="win">
+              <option value="8">8 semaines</option>
+              <option value="12" selected>12 semaines</option>
+              <option value="16">16 semaines</option>
+              <option value="26">26 semaines</option>
+              <option value="0">Tout l'historique</option>
+            </select>
+            <span class="hint">Les plus récentes.</span>
+          </div>
+          <div class="field">
+            <label for="sims">Simulations</label>
+            <input id="sims" type="number" min="1000" max="100000" step="1000" value="10000" inputmode="numeric">
+          </div>
+          <div class="field full">
+            <label for="start">Date de départ</label>
+            <input id="start" type="date">
+            <span class="hint">Les dates prévues sont calculées à partir de ce jour.</span>
+          </div>
         </div>
-        <div class="field">
-          <label for="sims">Simulations</label>
-          <input id="sims" type="number" min="1000" max="100000" step="1000" value="10000" inputmode="numeric">
-        </div>
-        <div class="field full">
-          <label for="start">Date de départ</label>
-          <input id="start" type="date">
-          <span class="hint">Les dates prévues sont calculées à partir de ce jour.</span>
-        </div>
-      </div>
+      </details>
+
       <p class="small"><a href="#guide" class="link" id="to-guide">Quelles données extraire de Jira, et comment ?</a></p>
     </section>
 
@@ -137,8 +141,17 @@
             <div class="tile t85"><span class="k">P85 · engagement conseillé</span><span class="v" id="t85">–</span><span class="s" id="t85s"></span></div>
             <div class="tile t95"><span class="k">P95 · quasi certain</span><span class="v" id="t95">–</span><span class="s" id="t95s"></span></div>
           </div>
+          <div class="summary">
+            <p id="summary"></p>
+            <button type="button" id="copy-sum">Copier</button>
+          </div>
 
-          <div class="block">
+          <div class="chart-switch" role="group" aria-label="Graphique affiché">
+            <button type="button" class="seg" data-chart="cum" aria-pressed="true">Probabilité cumulée</button>
+            <button type="button" class="seg" data-chart="dist" aria-pressed="false">Répartition</button>
+          </div>
+
+          <div class="block chart-block" data-chart="dist" hidden>
             <div class="panel-head"><h3 id="h-dist">Répartition des simulations</h3><span class="small muted mono" id="sim-note"></span></div>
             <div class="legend">
               <span><i class="zone-risk"></i>Risqué : moins de 50 %</span>
@@ -148,15 +161,11 @@
             <div class="chart-box" id="ch-dist"></div>
           </div>
 
-          <div class="block">
+          <div class="block chart-block" data-chart="cum">
             <h3 id="h-cum">Probabilité d'avoir fini avant…</h3>
             <div class="chart-box" id="ch-cum"></div>
           </div>
 
-          <div class="summary">
-            <p id="summary"></p>
-            <button type="button" id="copy-sum">Copier</button>
-          </div>
         </div>
       </div>
     </section>

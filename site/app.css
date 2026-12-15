@@ -237,3 +237,12 @@ textarea { font: inherit; font-family: var(--font-mono); font-size: 0.85rem; bac
 .toolbox-link:hover, .toolbox-link:focus-visible { opacity: 1; border-color: currentColor; }
 @media (max-width: 560px) { .toolbox-link span { display: none; } .toolbox-link { padding: 8px; } }
 .head-actions { display: flex; align-items: center; gap: 8px; flex: none; }
+
+/* Réglages repliés, graphique au choix */
+.settings { border: 1px solid var(--line, #dfe2ea); border-radius: 12px; padding: 10px 14px; }
+.settings > summary { cursor: pointer; font-weight: 600; list-style-position: inside; }
+.settings[open] > summary { margin-bottom: 12px; }
+.chart-switch { display: inline-flex; gap: 4px; padding: 3px; border: 1px solid var(--line, #dfe2ea); border-radius: 10px; justify-self: start; width: fit-content; }
+.chart-switch .seg { border: 0; background: transparent; padding: 6px 12px; border-radius: 7px; font: inherit; font-size: 14px; font-weight: 600; color: var(--ink-3, #5F6575); cursor: pointer; min-height: 32px; }
+.chart-switch .seg[aria-pressed="true"] { background: var(--ink, #1d2230); color: var(--bg, #fff); }
+.chart-block[hidden] { display: none; }

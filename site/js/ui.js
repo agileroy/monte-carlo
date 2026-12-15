@@ -314,6 +314,22 @@ $('dl-xlsx').addEventListener('click', async () => {
 });
 $('dl-csv').addEventListener('click', () => save(new Blob([csvTemplate(today)], { type: 'text/csv;charset=utf-8' }), `${TEMPLATE_BASENAME}.csv`));
 
+// Un graphique à la fois : la probabilité cumulée par défaut, la répartition sur demande.
+document.querySelectorAll('.chart-switch .seg').forEach((btn) => btn.addEventListener('click', () => {
+  document.querySelectorAll('.chart-switch .seg').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+  document.querySelectorAll('.chart-block').forEach((block) => { block.hidden = block.dataset.chart !== btn.dataset.chart; });
+}));
+
+// Réglages repliés : leur résumé reste visible.
+function renderSettingsSummary() {
+  const win = $('win');
+  const start = $('start').value ? new Date(`${$('start').value}T12:00:00`).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' }) : '';
+  const sims = Number($('sims').value || 0).toLocaleString('fr-FR');
+  $('settings-sum').textContent = `· ${win.options[win.selectedIndex].text}, ${sims} simulations${start ? `, départ le ${start}` : ''}`;
+}
+for (const id of ['win', 'sims', 'start']) { $(id).addEventListener('input', renderSettingsSummary); $(id).addEventListener('change', renderSettingsSummary); }
+renderSettingsSummary();
+
 // Premier affichage : une simulation « Quand ? » sur les données d'exemple, pour montrer les résultats.
 setMsg($('import-msg'), 'info', SAMPLE_MESSAGE);
 renderData();
