@@ -3,11 +3,11 @@
 import {
   ForecastError, interpretRows, parseCsv, sampleWeeks, lastWeeks, clampSims, forecastWhen, forecastHowMany,
   summaryWhen, summaryHowMany, formatDate, isoDate, fromIsoDate, addDays, startOfDay, RELIABLE_WEEKS,
-} from './forecast-core.js';
-import { readXlsx, XlsxError, MAX_FILE_BYTES } from './xlsx-lite.js';
-import { xlsxTemplate, csvTemplate, dataSheet, TEMPLATE_BASENAME } from './templates.js';
-import { drawChart } from './charts.js';
-import { historyJql, scopeIsSet, SCOPE } from './jira.js';
+} from './forecast-core.js?v=__VERSION__';
+import { readXlsx, XlsxError, MAX_FILE_BYTES } from './xlsx-lite.js?v=__VERSION__';
+import { xlsxTemplate, csvTemplate, dataSheet, TEMPLATE_BASENAME } from './templates.js?v=__VERSION__';
+import { drawChart } from './charts.js?v=__VERSION__';
+import { historyJql, scopeIsSet, SCOPE } from './jira.js?v=__VERSION__';
 
 const $ = (id) => document.getElementById(id);
 const nf = new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 1 });

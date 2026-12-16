@@ -1,8 +1,8 @@
 // Contenu des modèles d'import (Excel et CSV), produits dans le navigateur.
 
-import { writeXlsx, STYLE } from './xlsx-lite.js';
-import { addDays, mondayOf, frDate } from './forecast-core.js';
-import { historyJql } from './jira.js';
+import { writeXlsx, STYLE } from './xlsx-lite.js?v=__VERSION__';
+import { addDays, mondayOf, frDate } from './forecast-core.js?v=__VERSION__';
+import { historyJql } from './jira.js?v=__VERSION__';
 
 export const TEMPLATE_BASENAME = 'modele-monte-carlo';
 // Clé et date seulement : le titre des tickets est inutile au calcul et peut être confidentiel.
